@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f0e8" />
+  <meta name="description" content="Hello Café — delicious vegetarian food, cozy ambience and affordable prices. Good Food. Good Mood." />
+  <title>Hello Café | Good Food. Good Mood.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --beige: #E6D8C5;
+      --brown: #76543B;
+      --charcoal: #302B27;
+      --white: #FFFFFF;
+      --muted: #81766c;
+      --line: rgba(118, 84, 59, .17);
+      --shadow: 0 18px 45px rgba(48, 43, 39, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--cream); color: var(--charcoal);
+      font-family: "DM Sans", sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(245,240,232,.92);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: "Playfair Display", serif; font-size: 1.55rem; font-weight: 700; letter-spacing: .02em; }
+    .brand span { color: var(--brown); }
+    .navlinks { display: flex; gap: 32px; align-items: center; font-size: .9rem; color: #5e554e; }
+    .navlinks a { transition: color .2s; }
+    .navlinks a:hover { color: var(--brown); }
+    .nav-cta, .btn {
+      display: inline-flex; justify-content: center; align-items: center; border-radius: 999px;
+      padding: 12px 21px; font-size: .9rem; font-weight: 600; transition: transform .2s, background .2s, box-shadow .2s;
+    }
+    .nav-cta, .btn-primary { background: var(--brown); color: var(--white); }
+    .nav-cta:hover, .btn-primary:hover { background: var(--charcoal); transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--charcoal); border-radius: 50%; width: 42px; height: 42px; font-size: 1.2rem; }
+    .hero { padding: 74px 0 82px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 58px; align-items: center; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .19em; font-size: .72rem; font-weight: 700; color: var(--brown); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .serif { font-family: "Playfair Display", Georgia, serif; }
+    h1 { font-size: clamp(3.4rem, 7vw, 6.3rem); line-height: .99; letter-spacing: -.055em; margin: 18px 0 17px; }
+    h1 span { color: var(--brown); font-style: italic; }
+    .hero-tagline { font-family: "Playfair Display", serif; font-size: 1.55rem; margin-bottom: 12px; }
+    .hero-copy { color: var(--muted); max-width: 480px; font-size: 1.02rem; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 28px; }
+    .btn-outline { border: 1px solid rgba(118,84,59,.35); color: var(--brown); }
+    .btn-outline:hover { background: var(--beige); transform: translateY(-2px); }
+    .hero-art {
+      min-height: 440px; border-radius: 46% 46% 24px 24px; background: var(--beige);
+      position: relative; display: grid; place-items: center; box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; border: 1px solid rgba(118,84,59,.18); border-radius: 50%; }
+    .hero-art:before { width: 340px; height: 340px; }
+    .hero-art:after { width: 420px; height: 420px; }
+    .cup { position: relative; z-index: 1; width: 210px; height: 210px; background: #f9f6f0; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 20px 45px rgba(48,43,39,.12); font-size: 7rem; }
+    .floating-note { position: absolute; z-index: 2; background: var(--white); border-radius: 16px; padding: 13px 17px; box-shadow: var(--shadow); font-size: .82rem; }
+    .note-one { left: 7%; bottom: 15%; }
+    .note-two { right: 7%; top: 15%; }
+    .section { padding: 88px 0; }
+    .section-heading { text-align: center; max-width: 650px; margin: 0 auto 42px; }
+    .section-heading h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.12; margin: 12px 0; letter-spacing: -.035em; }
+    .section-heading p { color: var(--muted); margin-bottom: 0; }
+    .about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+    .about-stamp { min-height: 330px; background: var(--cream); border-radius: 24px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .about-stamp .plate { width: 230px; height: 230px; border-radius: 50%; background: var(--white); display: grid; place-items: center; font-size: 6rem; box-shadow: var(--shadow); }
+    .about-stamp small { position: absolute; bottom: 22px; letter-spacing: .16em; color: var(--brown); text-transform: uppercase; font-size: .68rem; }
+    .about-copy h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.12; margin: 13px 0 18px; }
+    .about-copy p { color: var(--muted); }
+    .feature-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 27px; }
+    .mini-feature { padding: 16px 13px; background: var(--cream); border-radius: 14px; font-size: .82rem; font-weight: 600; }
+    .mini-feature b { display: block; font-size: 1.25rem; margin-bottom: 6px; }
+    .menu-section { background: var(--cream); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .menu-card { background: var(--white); padding: 27px; border-radius: 20px; border: 1px solid rgba(118,84,59,.09); transition: transform .25s, box-shadow .25s; }
+    .menu-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .food-emoji { width: 76px; height: 76px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; font-size: 2.55rem; margin-bottom: 22px; }
+    .menu-card h3 { font-family: "Playfair Display", serif; font-size: 1.35rem; margin-bottom: 5px; }
+    .menu-card p { color: var(--muted); font-size: .88rem; min-height: 44px; margin-bottom: 18px; }
+    .price { color: var(--brown); font-weight: 700; font-size: 1.1rem; border-top: 1px solid var(--line); padding-top: 14px; }
+    .promo-wrap { padding: 0 0 88px; background: var(--cream); }
+    .promo { background: var(--brown); color: var(--white); border-radius: 28px; padding: 52px 60px; display: flex; align-items: center; justify-content: space-between; gap: 30px; overflow: hidden; position: relative; }
+    .promo:after { content: "☕"; position: absolute; right: 24%; top: -55px; font-size: 14rem; opacity: .09; transform: rotate(15deg); }
+    .promo h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; max-width: 570px; margin: 10px 0 13px; position: relative; z-index: 1; }
+    .promo p { color: rgba(255,255,255,.78); margin: 0; position: relative; z-index: 1; }
+    .promo .btn { background: var(--cream); color: var(--brown); white-space: nowrap; position: relative; z-index: 1; }
+    .why { background: var(--white); }
+    .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .why-card { padding: 30px 26px; border: 1px solid var(--line); border-radius: 20px; background: #fffdfa; }
+    .why-icon { font-size: 1.8rem; width: 54px; height: 54px; border-radius: 16px; background: var(--cream); display: grid; place-items: center; margin-bottom: 20px; }
+    .why-card h3 { font-family: "Playfair Display", serif; font-size: 1.3rem; margin-bottom: 8px; }
+    .why-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .contact { background: var(--beige); text-align: center; }
+    .contact h2 { font-size: clamp(2.5rem, 5vw, 4rem); margin: 12px 0; }
+    .contact p { color: #65564a; }
+    .contact-details { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 27px; }
+    .detail { background: rgba(255,255,255,.65); padding: 13px 19px; border-radius: 999px; font-size: .9rem; }
+    footer { background: var(--charcoal); color: var(--cream); padding: 26px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; align-items: center; font-size: .82rem; color: rgba(245,240,232,.7); }
+    footer .brand { color: var(--cream); font-size: 1.25rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero { padding-top: 55px; }
+      .hero-art { min-height: 350px; }
+      .menu-grid { grid-template-columns: repeat(2,1fr); }
+      .promo { padding: 40px 32px; align-items: flex-start; flex-direction: column; }
+      .why-grid { grid-template-columns: 1fr; }
+      .about-grid { gap: 32px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 32px, 1120px); }
+      nav { min-height: 68px; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .navlinks { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 20px 24px 24px; background: var(--cream); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 17px; }
+      .navlinks.open { display: flex; }
+      .nav-cta { text-align: center; }
+      h1 { font-size: clamp(3.15rem, 17vw, 5rem); }
+      .hero { padding: 48px 0 62px; }
+      .hero-art { min-height: 300px; border-radius: 42% 42% 20px 20px; }
+      .cup { width: 160px; height: 160px; font-size: 5.5rem; }
+      .hero-art:before { width: 250px; height: 250px; }
+      .hero-art:after { width: 310px; height: 310px; }
+      .section { padding: 66px 0; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card { display: grid; grid-template-columns: 68px 1fr; column-gap: 16px; padding: 20px; }
+      .food-emoji { width: 64px; height: 64px; grid-row: span 3; font-size: 2.1rem; margin: 0; }
+      .menu-card h3 { align-self: end; margin: 0; }
+      .menu-card p { min-height: 0; margin: 3px 0 9px; }
+      .price { padding-top: 8px; }
+      .feature-row { grid-template-columns: 1fr; }
+      .promo { padding: 34px 25px; }
+      .contact-details { flex-direction: column; align-items: center; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .note-one { left: 4%; bottom: 10%; }
+      .note-two { right: 4%; top: 10%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">HELLO <span>CAFÉ</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#contact">Contact</a>
+        <a class="nav-cta" href="#menu">Explore Menu ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">A little café, a lot of happiness</div>
+          <h1>HELLO,<br><span>GOOD FOOD!</span></h1>
+          <div class="hero-tagline">Good Food. Good Mood.</div>
+          <p class="hero-copy">Discover delicious vegetarian food, a peaceful ambience and affordable prices. Your little happiness starts here.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Explore Our Menu&nbsp; ↗</a>
+            <a class="btn btn-outline" href="#about">About Our Café</a>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-label="Illustration of a warm cup of coffee">
+          <div class="cup">☕</div>
+          <div class="floating-note note-one">♡ Made with care</div>
+          <div class="floating-note note-two">Fresh · Veg · Affordable</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-stamp reveal">
+          <div class="plate">🍽️</div>
+          <small>Simple moments. Lovely meals.</small>
+        </div>
+        <div class="about-copy reveal">
+          <div class="eyebrow">Our little story</div>
+          <h2>A Little Place<br><em>Called Happiness</em></h2>
+          <p>Welcome to Hello Café! We believe that good food doesn't have to be expensive. Enjoy delicious vegetarian meals, a comfortable ambience and friendly service. Whether you're starting your morning or spending time with friends, there's always a reason to say Hello!</p>
+          <div class="feature-row">
+            <div class="mini-feature"><b>🥬</b>Fresh Vegetarian Food</div>
+            <div class="mini-feature"><b>☁️</b>Minimal & Cozy Ambience</div>
+            <div class="mini-feature"><b>♡</b>Affordable Prices</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">A little something for everyone</div>
+          <h2>Made with Love,<br>Served with Happiness.</h2>
+          <p>Simple favourites, lovely flavours and prices that feel just right.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card reveal"><div class="food-emoji">🍚</div><h3>Idli</h3><p>Soft, fluffy and comforting.</p><div class="price">₹20</div></article>
+          <article class="menu-card reveal"><div class="food-emoji">🥞</div><h3>Normal Dosa</h3><p>A crispy South Indian favourite.</p><div class="price">₹20</div></article>
+          <article class="menu-card reveal"><div class="food-emoji">🥞</div><h3>Special Dosa</h3><p>A little extra deliciousness.</p><div class="price">₹50</div></article>
+          <article class="menu-card reveal"><div class="food-emoji">☕</div><h3>Coffee</h3><p>A warm cup for a happy break.</p><div class="price">₹30</div></article>
+          <article class="menu-card reveal"><div class="food-emoji">🍩</div><h3>Vada</h3><p>Crispy outside, soft inside.</p><div class="price">₹20</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-wrap">
+      <div class="container">
+        <div class="promo reveal">
+          <div>
+            <div class="eyebrow" style="color:#E6D8C5">A good day starts here</div>
+            <h2>GOOD FOOD.<br>GREAT MOOD.<br>GREAT PRICES.</h2>
+            <p>Your favourite vegetarian treats, without hurting your pocket!</p>
+          </div>
+          <a class="btn" href="#menu">Discover the Menu&nbsp; ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="eyebrow">The Hello Café feeling</div>
+          <h2>Why Hello Café?</h2>
+          <p>Little things that make every visit feel special.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal"><div class="why-icon">♡</div><h3>Affordable Happiness</h3><p>Delicious food at prices everyone can enjoy.</p></article>
+          <article class="why-card reveal"><div class="why-icon">☁️</div><h3>Cozy Ambience</h3><p>A peaceful and welcoming space to relax.</p></article>
+          <article class="why-card reveal"><div class="why-icon">🥬</div><h3>Pure Vegetarian</h3><p>Enjoy your favourite vegetarian food.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container reveal">
+        <div class="eyebrow">We'd love to welcome you</div>
+        <h2>Come Say Hello!</h2>
+        <p>Good food, warm moments and a little happiness are waiting for you.</p>
+        <div class="contact-details">
+          <div class="detail">☕ HELLO CAFÉ</div>
+          <div class="detail">🌿 Vegetarian Café</div>
+          <div class="detail">📍 [Add café address here]</div>
+          <div class="detail">☎ [Add phone number here]</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home">HELLO <span>CAFÉ</span></a>
+      <span>Good Food. Good Mood.</span>
+      <span>© 2026 HELLO CAFÉ. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const isOpen = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.textContent = isOpen ? '×' : '☰';
+    });
+    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
